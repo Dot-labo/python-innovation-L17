@@ -18,7 +18,6 @@ dy = 0  # 移動方向（y）
 
 # エサ
 food = (5, 5)
-sav = (7,7)
 
 # ゲーム状態
 game_over = False
@@ -36,14 +35,6 @@ def place_food():
             food = (x, y)
             break
 
-def place_save():
-    global sav
-    while True:
-        x = random.randrange(GRID_W)
-        y = random.randrange(GRID_H)
-        if (x, y) not in snake and food:
-            sav = (x, y)
-            break
 
 def update():
     global dx, dy, last_move_time, game_over
@@ -86,12 +77,8 @@ def update():
 
     # エサを食べたかどうか
     if (new_x, new_y) == food:
+        # 体を伸ばす
         place_food()
-    elif (new_x, new_y) == sav:
-        place_save() 
-        del snake[-2:]
-        if len(snake) <= 1:
-            game_over = True       
     else:
         # 何も食べていないので、しっぽを削除して長さを保つ
         snake.pop()
@@ -104,21 +91,12 @@ def draw():
     fx, fy = food
     pyxel.rect(fx * CELL, fy * CELL, CELL, CELL, 8)
 
-    sx, sy = sav
-    pyxel.rect(sx * CELL, sy * CELL, CELL, CELL, 5)
-
-
     # スネークの描画
     for i, (x, y) in enumerate(snake):
-        if game_over == True:
-            pyxel.text(60,50,"GAME OVER",7)
-            break
-        else:
-            color = 11 if i == 0 else 7  # 頭だけ色を変える
-            pyxel.rect(x * CELL, y * CELL, CELL, CELL, color)
+        color = 11 if i == 0 else 7  # 頭だけ色を変える
+        pyxel.rect(x * CELL, y * CELL, CELL, CELL, color)
 
-    pyxel.text(0,0,f"score:{len(snake)}",7)
-
+    pyxel.text(0,0,"score:",7)
 
 
 # ゲーム開始
